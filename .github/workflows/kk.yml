@@ -1,0 +1,21 @@
+name: fetch-kaykit
+on:
+  push:
+    paths: ['tools/fetch_kk.sh', 'tools/kk_build.mjs', '.github/workflows/kk.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: cd tools && npm i --no-save @gltf-transform/core@4 @gltf-transform/functions@4 @gltf-transform/extensions@4 sharp
+      - run: bash tools/fetch_kk.sh
+      - run: du -sh game/kk; ls game/kk | head -100
+      - name: Commit
+        run: |
+          git config user.name "splat-bot"; git config user.email "bot@users.noreply.github.com"
+          git add game/kk; git commit -m "Add KayKit/Quaternius props (CC0)" || echo nothing; git pull --rebase; git push
