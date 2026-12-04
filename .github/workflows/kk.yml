@@ -1,14 +1,14 @@
 name: fetch-kaykit
 on:
   push:
-    paths: ['tools/fetch_kk.sh', 'tools/kk_build.mjs', '.github/workflows/kk.yml']
+    paths: ['tools/kk_dl.mjs', 'tools/kk_want.mjs', 'tools/fetch_kk.sh', 'tools/kk_build.mjs', '.github/workflows/kk.yml']
   workflow_dispatch:
 permissions:
   contents: write
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
