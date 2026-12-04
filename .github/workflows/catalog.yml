@@ -1,0 +1,16 @@
+name: ph-catalog
+on:
+  push:
+    paths: ['tools/ph_catalog.py', '.github/workflows/catalog.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mkdir -p free && python3 tools/ph_catalog.py
+      - run: |
+          git config user.name "splat-bot"; git config user.email "bot@users.noreply.github.com"
+          git add free/ph_catalog.txt; git commit -m "Poly Haven model catalog" || echo nothing; git pull --rebase; git push
