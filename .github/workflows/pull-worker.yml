@@ -1,0 +1,11 @@
+name: stage game worker
+on:
+  push:
+    paths: ['dist/worker.js']
+  workflow_dispatch:
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ask the uploader to copy this commit's dist/worker.js into R2
+        run: curl -fsS "https://splat-art-uploader.brinkman-kc.workers.dev/pull?sha=${GITHUB_SHA}"
